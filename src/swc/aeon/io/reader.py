@@ -213,9 +213,10 @@ class HarpSyncAlignment(Reader):
             A single-row DataFrame, indexed by the acquisition chunk time, describing the
             fitted correspondence between the source clock and Harp time.
         """
-        clock = pd.read_csv(path, index_col=0).iloc[:, [0, -1]].dropna()
-        source = clock.iloc[:, 0].to_numpy(dtype=float)
-        harp = clock.iloc[:, -1].to_numpy(dtype=float)
+        clock = pd.read_csv(path, header=0, names=("clock", "hub_clock", "harp_time"), index_col=0)
+        clock = clock[["clock", "harp_time"]].dropna()
+        source = clock["clock"].to_numpy(dtype=float)
+        harp = clock["harp_time"].to_numpy(dtype=float)
         slope, intercept, r2 = self._fit_line(source, harp)
         return pd.DataFrame(
             index=[chunk_key(path)[1]],

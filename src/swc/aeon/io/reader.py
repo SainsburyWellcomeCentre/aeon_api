@@ -195,8 +195,8 @@ class HarpSyncAlignment(Reader):
     def read(self, path: Path) -> pd.DataFrame:
         """Fits the source clock to Harp time correspondence stored in the specified file.
 
-        The source clock is read from the first non-index column and the reference Harp time
-        from the last column, both in seconds.
+        The source clock is read from the `clock` column and the reference Harp time from the
+        `harp_time` column, both in seconds.
 
         Args:
             path: Path to the correspondence CSV file.
